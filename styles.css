@@ -1,0 +1,747 @@
+/* ============================================================
+   J & B — Backyard BBQ Invitation
+   Brand: Ink #1A1A2E · Plum #2D2438 · Bone #F4F1EA · Coral #FF5E5B
+   Headlines: Poppins 500–600 · Body/UI: Montserrat 300–600
+   ============================================================ */
+
+:root {
+  --ink: #1a1a2e;
+  --plum: #2d2438;
+  --bone: #f4f1ea;
+  --coral: #ff5e5b;
+
+  --ink-90: rgba(26, 26, 46, 0.9);
+  --bone-70: rgba(244, 241, 234, 0.7);
+  --bone-55: rgba(244, 241, 234, 0.55);
+  --bone-12: rgba(244, 241, 234, 0.12);
+  --bone-08: rgba(244, 241, 234, 0.08);
+
+  --nav-h: 64px;
+  --maxw: 1080px;
+
+  --r: 16px;
+  --r-lg: 24px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* offset anchor targets so they clear the sticky nav */
+  scroll-padding-top: var(--nav-h);
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ----------------------------- Typography ----------------------------- */
+
+.display {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.75rem, 8vw, 3.5rem); /* 44–56px */
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.heading {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 5vw, 2rem); /* 24–32px */
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.25rem;
+}
+
+.heading__soft {
+  color: var(--bone-55);
+  font-weight: 500;
+}
+
+.subhead {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  margin: 2.75rem 0 1.25rem;
+}
+
+.label {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 0.6875rem; /* 11px */
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bone-55);
+  margin: 0 0 1rem;
+}
+
+.coral-word {
+  color: var(--coral);
+}
+
+p {
+  margin: 0 0 1.1rem;
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+/* ----------------------------- Layout ----------------------------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section {
+  padding: clamp(3.5rem, 9vw, 6rem) 0;
+  position: relative;
+}
+
+.section--plum {
+  background: var(--plum);
+}
+
+.lead {
+  font-size: clamp(1rem, 2.5vw, 1.0625rem);
+  color: var(--bone-70);
+  max-width: 60ch;
+}
+
+.lead--center {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ----------------------------- Links ----------------------------- */
+
+.link {
+  color: var(--bone);
+  text-decoration: none;
+  border-bottom: 1px solid var(--coral);
+  padding-bottom: 1px;
+  transition: color 0.2s var(--ease);
+}
+
+.link:hover {
+  color: var(--coral);
+}
+
+/* ----------------------------- Buttons ----------------------------- */
+
+.btn {
+  display: inline-block;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.2s var(--ease), background 0.2s var(--ease),
+    box-shadow 0.2s var(--ease), color 0.2s var(--ease);
+  margin-top: 0.5rem;
+}
+
+.btn--coral {
+  background: var(--coral);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(255, 94, 91, 0.25);
+}
+
+.btn--coral:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(255, 94, 91, 0.38);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--bone);
+  border-color: var(--bone-12);
+}
+
+.btn--ghost:hover {
+  border-color: var(--bone-55);
+  transform: translateY(-2px);
+}
+
+.btn--lg {
+  padding: 1rem 2.2rem;
+  font-size: 0.9375rem;
+}
+
+/* ----------------------------- Nav ----------------------------- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  background: var(--ink-90);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+
+.nav.is-scrolled {
+  border-bottom-color: var(--bone-08);
+}
+
+.nav__inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__brand {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: 0.04em;
+  color: var(--bone);
+  text-decoration: none;
+}
+
+.nav__links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav__link {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--bone-70);
+  text-decoration: none;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.nav__link:hover,
+.nav__link.is-active {
+  color: var(--bone);
+}
+
+.nav__link.is-active {
+  background: var(--bone-08);
+}
+
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid var(--bone-12);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.nav__toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--bone);
+  border-radius: 2px;
+  transition: transform 0.3s var(--ease), opacity 0.2s var(--ease);
+}
+
+.nav__toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.nav__toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+.nav__toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 720px) {
+  .nav__toggle {
+    display: flex;
+  }
+
+  .nav__links {
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--plum);
+    border-bottom: 1px solid var(--bone-08);
+    padding: 0.5rem 1.5rem 1.25rem;
+    transform: translateY(-130%);
+    transition: transform 0.35s var(--ease);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .nav__links.is-open {
+    transform: translateY(0);
+  }
+
+  .nav__link {
+    padding: 0.85rem 0.5rem;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--bone-08);
+    border-radius: 0;
+  }
+
+  .nav__link:last-child {
+    border-bottom: none;
+  }
+}
+
+/* ----------------------------- Hero ----------------------------- */
+
+.hero {
+  position: relative;
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(
+      120% 90% at 80% 0%,
+      var(--plum) 0%,
+      rgba(45, 36, 56, 0) 60%
+    ),
+    var(--ink);
+  padding: 3rem 0;
+}
+
+/* mid-century geometry: a large outlined arc + a coral dot */
+.hero__arc {
+  position: absolute;
+  top: -28%;
+  right: -18%;
+  width: min(70vw, 620px);
+  aspect-ratio: 1;
+  border: 1px solid var(--bone-12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero__dot {
+  position: absolute;
+  bottom: 12%;
+  right: 14%;
+  width: 14px;
+  height: 14px;
+  background: var(--coral);
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px rgba(255, 94, 91, 0.14);
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__title {
+  margin-bottom: 1.5rem;
+}
+
+.hero__subhead {
+  font-size: clamp(1.0625rem, 3vw, 1.25rem);
+  font-weight: 300;
+  color: var(--bone-70);
+  max-width: 46ch;
+  margin-bottom: 1.5rem;
+}
+
+.hero__detail {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  color: var(--bone);
+  margin-bottom: 2rem;
+}
+
+/* ----------------------------- Intro ----------------------------- */
+
+.intro__body {
+  font-size: clamp(1.0625rem, 2.6vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 62ch;
+  color: var(--bone);
+}
+
+.intro__sign {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  color: var(--coral);
+  margin-bottom: 2.5rem;
+}
+
+/* ----------------------------- Cards ----------------------------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.cards--2 {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.card {
+  background: var(--bone-08);
+  border: 1px solid var(--bone-08);
+  border-radius: var(--r);
+  padding: 1.75rem;
+}
+
+.section--plum .card {
+  background: rgba(26, 26, 46, 0.35);
+}
+
+.card__title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 1.1875rem;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.85rem;
+}
+
+.card p:last-of-type {
+  margin-bottom: 0;
+}
+
+.card .btn {
+  margin-top: 1rem;
+}
+
+.card--give {
+  display: flex;
+  flex-direction: column;
+}
+
+.card--give .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.closer {
+  margin-top: 2rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  color: var(--bone);
+}
+
+/* ----------------------------- Getting Here split ----------------------------- */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  align-items: start;
+}
+
+.split__col {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (max-width: 760px) {
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card--steps {
+  background: var(--ink);
+  border-color: var(--bone-12);
+}
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0 0 1.1rem 3rem;
+  color: var(--bone-70);
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--coral);
+  color: var(--coral);
+  border-radius: 50%;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.steps li strong {
+  color: var(--bone);
+}
+
+/* ----------------------------- Where to Stay ----------------------------- */
+
+.key {
+  font-size: 0.875rem;
+  color: var(--bone-55);
+  max-width: 70ch;
+}
+
+.note {
+  font-size: 0.875rem;
+  color: var(--bone-55);
+  font-style: italic;
+  max-width: 70ch;
+  margin-top: -0.5rem;
+}
+
+.lodging {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.lodge {
+  background: var(--bone-08);
+  border: 1px solid var(--bone-08);
+  border-radius: var(--r);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.section--plum .lodge {
+  background: rgba(26, 26, 46, 0.35);
+}
+
+.lodge:hover {
+  border-color: var(--bone-12);
+  transform: translateY(-3px);
+}
+
+.lodge__top {
+  margin-bottom: 0.75rem;
+}
+
+.lodge__name {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.4rem;
+}
+
+.lodge__meta {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--bone-55);
+  font-weight: 400;
+}
+
+.lodge__desc {
+  font-size: 0.9375rem;
+  color: var(--bone-70);
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+.lodge__code {
+  display: inline-block;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bone);
+  background: var(--bone-12);
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  margin-left: 0.25rem;
+}
+
+.lodge .link {
+  font-weight: 500;
+  font-size: 0.875rem;
+  align-self: flex-start;
+}
+
+/* ----------------------------- Photo placeholders ----------------------------- */
+
+.photo {
+  margin: 0;
+  background: var(--plum);
+  border: 1px dashed var(--bone-12);
+  border-radius: var(--r-lg);
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  gap: 0.75rem;
+}
+
+.section--plum .photo {
+  background: var(--ink);
+}
+
+.photo__mark {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--bone-55);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.photo__cap {
+  font-size: 0.875rem;
+  color: var(--bone-55);
+  max-width: 30ch;
+}
+
+/* ----------------------------- Ask ----------------------------- */
+
+.ask {
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(
+      100% 80% at 50% 100%,
+      var(--plum) 0%,
+      rgba(45, 36, 56, 0) 70%
+    ),
+    var(--ink);
+}
+
+.ask__arc {
+  position: absolute;
+  bottom: -45%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 680px);
+  aspect-ratio: 1;
+  border: 1px solid var(--bone-08);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ask__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.ask .label {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ----------------------------- Footer ----------------------------- */
+
+.footer {
+  background: var(--ink);
+  border-top: 1px solid var(--bone-08);
+  padding: 3.5rem 0;
+  text-align: center;
+}
+
+.footer__brand {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.35rem;
+}
+
+.footer__names {
+  color: var(--bone-70);
+  margin: 0 0 1.25rem;
+}
+
+.footer__line {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bone-55);
+  margin: 0 0 1.25rem;
+}
+
+.footer__kicker {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  color: var(--coral);
+  margin: 0;
+}
